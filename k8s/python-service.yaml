@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: ibxds0
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+  - protocol: TCP
+    port: 8765
+    targetPort: 5000
