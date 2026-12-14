@@ -51,7 +51,7 @@ def count_primes_for(seconds):
 @app.route("/api/message")
 def message():
     return jsonify(
-        message="Hello from Python!",
+        message="Hello from Python v2!",
         application="Kubernetes homework",
     )
 
