@@ -70,7 +70,6 @@ kubectl rollout restart deployment/python-load-generator -n ibxds0
 ```
 
 ## 6. Erőforrás-kezelés
-Request / limit formátumban: 
 
 Python backend: CPU 100m / 500m, memória 128Mi / 256Mi
 
@@ -118,19 +117,72 @@ Ez törli a release összes erőforrását (Deploymentek, Service-ek, HPA, Confi
 
 ## 10. Tesztek
 
-1. Frontend elérése
-2. /api/message
-3. /api/info többször
-4. /api/compute
-5. Legalább 2 Python pod
-6. kubectl top
-7. Terhelés növelése
-8. HPA felskálázás
-9. HPA visszaskálázás
-10. Python pod törlése
-11. Nginx pod törlése
-12. ConfigMap módosítása
-13. Python image frissítése
-14. Helm telepítés
-15. Helm upgrade
-16. Helm uninstall
+Frontend (a három gomb válasza):
+
+![](screenshots/01-frontend-message.png)
+
+![](screenshots/02-frontend-info.png)
+
+![](screenshots/03-frontend-compute.png)
+
+/api/message, /api/info (több különböző hostnév), /api/compute:
+
+![](screenshots/04-api-message.png)
+
+![](screenshots/05-api-info.png)
+
+![](screenshots/06-api-compute.png)
+
+Telepítés után minden erőforrás fut, a kezdeti terhelésnél a HPA már 5 replikára skálázott:
+
+![](screenshots/07-get-all.png)
+
+![](screenshots/08-hpa.png)
+
+![](screenshots/09-top-pods.png)
+
+Alacsony terhelés beállítása, a HPA visszaskáláz 2 replikára:
+
+![](screenshots/10-low-load-config.png)
+
+![](screenshots/11-hpa-scale-down.png)
+
+![](screenshots/12-hpa-events.png)
+
+Közepes terhelés, nő a CPU-használat:
+
+![](screenshots/14-medium-load.png)
+
+Magas terhelés, a replikaszám 5-nél nem lesz több:
+
+![](screenshots/15-high-load.png)
+
+Python és Nginx pod törlése, a Kubernetes újat indít:
+
+![](screenshots/16-pod-delete.png)
+
+ConfigMap módosítása (terhelésgenerátor, Nginx HTML):
+
+![](screenshots/17-configmap-update.png)
+
+Alacsony terhelésnél 2 replika:
+
+![](screenshots/13-hpa-two-replicas.png)
+
+Python image frissítése 2.0-ra, rolling update:
+
+![](screenshots/18-rolling-update.png)
+
+Helm telepítés:
+
+![](screenshots/19-helm-install.png)
+
+Helm upgrade (requestInterval 1 -> 3):
+
+![](screenshots/20-helm-upgrade.png)
+
+Helm uninstall, a névtér megmarad, majd újratelepítés:
+
+![](screenshots/21-helm-uninstall-reinstall.png)
+
+![](screenshots/22-helm-uninstall.png)
